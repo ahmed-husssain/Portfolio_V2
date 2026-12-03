@@ -260,35 +260,43 @@ export const PROJECTS: Project[] = [
       '/projects/hotelms/slide-2.webp',
       '/projects/hotelms/slide-3.webp',
       '/projects/hotelms/slide-4.webp',
+      '/projects/hotelms/slide-5.webp',
     ],
     gallerySlides: [
       {
         image: '/projects/hotelms/slide-1.webp',
-        title: 'Landing Page & Property Discovery',
+        title: 'Landing Page & Suite Discovery',
         tag: 'GUEST BOOKING',
         description:
           'Main landing page for browsing suites across 4 locations (Sindh Coast, Hunza, Lahore, and Murree) and starting a reservation.',
       },
       {
         image: '/projects/hotelms/slide-2.webp',
-        title: 'Suite Details & 30% Deposit Breakdown',
-        tag: 'PRICING & HOLDS',
+        title: 'Suite Details & 30% Safepay Deposit',
+        tag: 'PRICING & CHECKOUT',
         description:
-          'Suite specification view showing room area, amenities, nightly rate, and the 30% online advance deposit calculated on the backend.',
+          'Suite specification drawer (SC-204 The Courtyard Villa) showing photo gallery, nightly rate, and the 30% Safepay online advance deposit.',
       },
       {
         image: '/projects/hotelms/slide-3.webp',
-        title: 'Navigation Drawer & Guest Stay Access',
-        tag: 'GUEST PORTAL',
+        title: 'Front Desk Check-In Queue & Room Summary',
+        tag: 'RECEPTION (/reception)',
         description:
-          'Slide-out navigation linking guests to Rooms & Suites, The Estate, and My Stay for digital keys, room service, and folio tracking.',
+          'Reception dashboard tracking daily arrivals, Safepay 30% verified deposits, balance due at desk, 1-click PDF receipt emails, and room status.',
       },
       {
         image: '/projects/hotelms/slide-4.webp',
-        title: 'Role-Based Sign In & Quick Demo Access',
-        tag: 'ROLE ACCESS',
+        title: 'Housekeeping Floor Plan & 4-Step Checklist',
+        tag: 'HOUSEKEEPING (/housekeeping)',
         description:
-          'Sign-in page with 1-click quick fill for testing Admin (GM), Reception, Housekeeping, and Guest dashboards.',
+          'Housekeeping portal filtering all 18 rooms across 4 cities with a 4-step cleaning checklist, maintenance tickets, and linen inventory.',
+      },
+      {
+        image: '/projects/hotelms/slide-5.webp',
+        title: 'General Manager Suites & Tariffs Console',
+        tag: 'ADMIN (/admin)',
+        description:
+          'Admin dashboard for managing all 18 suites, nightly rates, revenue analytics, staff accounts, guest profiles, and system activity logs.',
       },
     ],
     architecture: [
