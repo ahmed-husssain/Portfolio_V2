@@ -91,30 +91,32 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
   },
   hotelms: {
     overview:
-      'Stayza is a full-stack hotel management system (PMS) and guest reservation portal designed for boutique resorts and luxury suites. It simplifies guest bookings with clear room catalogs, upfront 30% deposit calculation, and dedicated operational views for resort staff.',
+      'Stayza is a full-stack hotel booking and property management system (MERN stack) covering 18 suites across 4 locations in Pakistan (Sindh Coast, Hunza, Lahore, and Murree). It handles guest bookings with 5-minute checkout holds, 30% Safepay online advance deposits, automated PDF invoices, and live room updates across Guest, Reception, Housekeeping, and Admin dashboards.',
     problem:
-      'Resorts often struggle with disjointed systems: guests want a seamless, visual booking experience without hidden fees, while hotel staff need simple tools to manage rooms, check-ins, and cleaning schedules without complicated enterprise software.',
+      'In a multi-branch hotel setup, two guests trying to book the same suite at the same time can cause double bookings if rooms are not temporarily held during payment. On the operations side, front desk, housekeeping, and management often end up out of sync on room status, pending cleaning tasks, and extra guest charges.',
     solution:
-      'I built a full-stack web application featuring an intuitive guest booking interface alongside role-based staff workflows. Guests can browse suites with clear amenity breakdowns and transparent 30% deposits, while staff access dedicated views for General Management, Front Desk Reception, and Housekeeping.',
+      'I built an Express and MongoDB backend paired with a React frontend and Socket.IO. When a guest starts checkout, the room is placed on a 5-minute hold in MongoDB while the server calculates the nightly total and 30% Safepay advance deposit. Once paid, the system emails a PDFKit receipt and keeps Reception, Housekeeping, and the Guest portal updated in real time.',
     highlights: [
-      'Suite Showcase with Transparent Pricing: Comprehensive room catalog detailing floor plans, amenities (helipad, private spa), and automated 30% deposit calculation',
-      'Multi-Role Operational Portals: Dedicated workspaces for General Manager (Admin), Front Desk Reception, Housekeeping, and Guests with 1-click test authentication',
-      'Slide-Out Guest Concierge: Convenient navigation drawer providing direct access to active reservation dates, digital keys, room service, and estate amenities',
-      'Clean MERN Architecture: Structured RESTful API backend managing room availability, guest bookings, and operational status updates',
-      'Responsive Editorial Design: Polished, modern UI built with React and Tailwind CSS that looks sharp on mobile, tablet, and desktop',
+      '5-Minute Checkout Holds: Booking puts the suite in AWAITING_PAYMENT with a 5-minute expiry timestamp in MongoDB so two guests cannot pay for the same room',
+      'Backend Pricing & Safepay 30% Deposit: Nightly totals, 30% advance deposit, and 70% check-out balance are calculated on the server and verified via Safepay webhooks',
+      'Automated PDF Receipts & Emails: Generates branded PDF advance receipts and final invoices in memory using PDFKit and emails them via Nodemailer',
+      'Front Desk Room Rack (/reception): Live grid tracking Available, Occupied, Dirty, Cleaning, and Maintenance rooms, arrivals/departures, extra folio charges, and shift closing',
+      'Housekeeping Workflow (/housekeeping): 4-point room cleaning checklist that deducts supplies automatically, plus maintenance tickets and guest service requests',
+      'Guest Portal (/my-stay) & Admin (/admin): Digital room key toggle, room service orders, and executive metrics (Occupancy, ADR, RevPAR) with audit logs',
     ],
     architecture: [
-      'RESTful API endpoints handling room availability, pricing calculations, and reservation records',
-      'Role-based authorization distinguishing administrative reporting from front desk check-ins and housekeeping statuses',
-      'Component-driven frontend with Tailwind CSS and responsive modal drawers for smooth guest navigation',
-      'Schema-backed data models tracking room statuses (Available, Occupied, Maintenance) and reservation lifecycles',
+      'Express REST API with JWT authentication, rate limiting, and role-based access control (Guest, Receptionist, Housekeeping, Admin)',
+      'MongoDB Atlas with Mongoose models for Bookings, Rooms, Payments, HousekeepingTasks, MaintenanceRequests, InventoryItems, and ActivityLogs',
+      'Socket.IO server pushing live room status changes and in-stay service requests across staff dashboards',
+      'Server-side pricingService.js, availabilityService.js, invoiceService.js (PDFKit), and emailService.js (Nodemailer)',
     ],
     challenges: [
-      'Designing Role-Specific Interfaces: Ensuring staff members only see the operational data relevant to their shift (e.g., Housekeeping sees room cleanliness status, Reception handles check-in/out) without cluttering the screen',
-      'Transparent Booking Calculations: Accurately calculating nightly totals and required 30% advance deposits on the frontend while verifying calculations on the server',
+      'Preventing double-booking during payment: Solved by creating a 5-minute AWAITING_PAYMENT hold with holdExpiresAt in MongoDB before redirecting to Safepay',
+      'Keeping pricing tamper-proof: Moved all nightly rate math, 30% deposit, and 70% remaining balance calculations strictly to the backend pricingService.js instead of trusting client totals',
+      'Keeping room statuses in sync: Connected Reception, Housekeeping, and Guest actions through Socket.IO so room state changes (Dirty -> Cleaning -> Available) appear immediately',
     ],
     outcome:
-      'Successfully delivered a responsive, easy-to-use resort management platform that streamlines guest reservations and unifies daily hotel operations across 4 distinct staff roles.',
+      'Deployed live at stayza.web.app (frontend on Firebase Hosting, API on Vercel) with 18 seeded suites across 4 locations, working Safepay sandbox checkout, PDF receipts, and 4 role-based portals.',
   },
   shifamanagement: {
     overview:

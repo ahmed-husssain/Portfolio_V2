@@ -233,23 +233,26 @@ export const PROJECTS: Project[] = [
     title: 'Stayza — Hotel Management System',
     category: 'Hospitality / Full-Stack',
     shortDescription:
-      'Luxury resort property management system featuring suite bookings, 30% advance deposit calculations, and 4 role-based staff portals.',
+      'Hotel booking and operations platform across 4 properties (18 suites) with 5-minute checkout holds, 30% Safepay deposits, and live room tracking.',
     description:
-      'A full-stack hotel management and reservation web application built for boutique resorts, featuring transparent suite bookings, automatic 30% deposit calculations, and dedicated operational views for Admin, Reception, Housekeeping, and Guests.',
+      'A full-stack hotel booking, guest stay portal, and property operations platform built with the MERN stack. Manages 18 suites across Sindh Coast, Hunza, Lahore, and Murree with 5-minute booking holds, 30% Safepay advance payments, PDF invoices, Socket.IO live updates, and separate portals for Guests, Reception, Housekeeping, and Admin.',
     technologies: [
       'React',
       'Node.js',
       'Express',
       'MongoDB',
+      'Socket.IO',
+      'Safepay',
+      'PDFKit',
       'Tailwind CSS',
-      'REST APIs',
     ],
     featured: false,
-    status: 'completed',
+    status: 'live',
     year: '2026',
-    lastCommitDate: '2026-11-20T12:00:00Z',
-    lastCommitLabel: 'Nov 20, 2026',
+    lastCommitDate: '2026-12-03T12:59:55Z',
+    lastCommitLabel: 'Dec 3, 2026',
     role: 'Full-Stack Developer',
+    liveUrl: 'https://stayza.web.app',
     githubUrl: 'https://github.com/ahmed-husssain/HotelMS',
     image: '/projects/hotelms/slide-1.webp',
     gallery: [
@@ -261,40 +264,41 @@ export const PROJECTS: Project[] = [
     gallerySlides: [
       {
         image: '/projects/hotelms/slide-1.webp',
-        title: 'Hero & Architectural Guest Sanctuary',
-        tag: 'LANDING & BRANDING',
+        title: 'Landing Page & Property Discovery',
+        tag: 'GUEST BOOKING',
         description:
-          'Responsive oceanfront luxury landing experience with room exploration and instant reservation call-to-actions.',
+          'Main landing page for browsing suites across 4 locations (Sindh Coast, Hunza, Lahore, and Murree) and starting a reservation.',
       },
       {
         image: '/projects/hotelms/slide-2.webp',
-        title: 'Suite Specifications & 30% Deposit Pricing',
-        tag: 'RESERVATION ENGINE',
+        title: 'Suite Details & 30% Deposit Breakdown',
+        tag: 'PRICING & HOLDS',
         description:
-          'Detailed suite overview showcasing room dimensions, presidential amenities, nightly rates, and automatic 30% deposit calculation.',
+          'Suite specification view showing room area, amenities, nightly rate, and the 30% online advance deposit calculated on the backend.',
       },
       {
         image: '/projects/hotelms/slide-3.webp',
-        title: 'Navigation Drawer & Estate Directory',
-        tag: 'GUEST SERVICES',
+        title: 'Navigation Drawer & Guest Stay Access',
+        tag: 'GUEST PORTAL',
         description:
-          'Clean slide-over menu connecting guests with room options, estate amenities, digital keys, and room service.',
+          'Slide-out navigation linking guests to Rooms & Suites, The Estate, and My Stay for digital keys, room service, and folio tracking.',
       },
       {
         image: '/projects/hotelms/slide-4.webp',
-        title: 'Role-Based Authentication & Staff Portals',
-        tag: 'ACCESS CONTROL',
+        title: 'Role-Based Sign In & Quick Demo Access',
+        tag: 'ROLE ACCESS',
         description:
-          '1-Click role switcher allowing instant access to designated portals for Admin (GM), Reception, Housekeeping, and Guests.',
+          'Sign-in page with 1-click quick fill for testing Admin (GM), Reception, Housekeeping, and Guest dashboards.',
       },
     ],
     architecture: [
-      'RESTful API endpoints handling room availability, pricing calculations, and reservation records',
-      'Role-based authorization distinguishing administrative reporting from front desk check-ins and housekeeping statuses',
-      'Component-driven frontend with Tailwind CSS and responsive modal drawers for smooth guest navigation',
+      '5-minute temporary room holds in MongoDB (AWAITING_PAYMENT) to prevent double-booking during checkout',
+      'Server-side pricing and 30% Safepay advance deposit verification with webhook support',
+      'Socket.IO real-time sync between Guest Portal, Reception Room Rack, and Housekeeping',
+      'In-memory PDF receipt and checkout invoice generation via PDFKit and Nodemailer',
     ],
     outcome:
-      'Successfully delivered a responsive, easy-to-use resort management platform that streamlines guest reservations and unifies daily hotel operations across 4 distinct staff roles.',
+      'Deployed live on Firebase Hosting and Vercel with working bookings, Safepay sandbox payments, PDF receipts, and 4 role-based dashboards.',
   },
   {
     slug: 'e-books',

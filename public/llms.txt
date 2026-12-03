@@ -41,8 +41,10 @@
    - **Stack**: JavaScript, Data Structures & Algorithms, Interactive Canvas/DOM manipulation.
 
 4. **Stayza — Hotel Management System**
-   - **Type**: Resort property management system & guest reservation portal with 30% advance deposits.
-   - **Stack**: React, Node.js, Express, MongoDB, Tailwind CSS, REST APIs.
+   - **Type**: Hotel booking and property operations platform (18 suites across 4 locations) with 5-minute checkout holds, 30% Safepay deposits, PDF invoices, and live room tracking.
+   - **Live URL**: https://stayza.web.app
+   - **Repository**: https://github.com/ahmed-husssain/HotelMS
+   - **Stack**: React, Node.js, Express, MongoDB, Socket.IO, Safepay, PDFKit, Tailwind CSS.
 
 5. **E-Books Commerce Platform**
    - **Type**: Digital book catalog and order processing management.
