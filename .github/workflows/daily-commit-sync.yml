@@ -43,3 +43,20 @@ jobs:
             git push
             echo "Pushed updated commit snapshot to main."
           fi
+
+      - name: Install Dependencies
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        run: npm ci
+
+      - name: Build Production Bundle
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        run: npm run build
+
+      - name: Deploy to Firebase Hosting
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ahmed-portfolio-c7809
+          channelId: live

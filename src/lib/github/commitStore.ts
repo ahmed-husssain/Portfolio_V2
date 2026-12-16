@@ -22,6 +22,7 @@ class CommitStore {
   private listeners = new Set<() => void>()
   private inFlightPromise: Promise<void> | null = null
   private hasInitializedFromStorage = false
+  private hasFreshRemoteOrStorageData = false
 
   constructor() {
     this.seedFromBundledSnapshot()
@@ -65,7 +66,10 @@ class CommitStore {
         Object.entries(parsed.commits).forEach(([key, data]) => {
           this.memoryCache.set(key.toLowerCase(), data)
         })
+        this.hasFreshRemoteOrStorageData = true
         this.updateSnapshot()
+      } else {
+        this.hasFreshRemoteOrStorageData = false
       }
     } catch {
       // Storage access blocked or malformed JSON
@@ -122,6 +126,7 @@ class CommitStore {
     this.memoryCache.clear()
     this.snapshot = {}
     this.hasInitializedFromStorage = false
+    this.hasFreshRemoteOrStorageData = false
     this.inFlightPromise = null
     if (typeof window !== 'undefined') {
       try {
@@ -141,8 +146,8 @@ class CommitStore {
   public async ensureLoaded(): Promise<void> {
     this.hydrateFromStorage()
 
-    // If we already have fresh entries, no immediate fetch needed
-    if (this.memoryCache.size > 0 && !this.inFlightPromise) {
+    // If we already have fresh entries from storage or a recent remote fetch, no immediate fetch needed
+    if (this.hasFreshRemoteOrStorageData && this.memoryCache.size > 0 && !this.inFlightPromise) {
       return
     }
 
@@ -197,6 +202,7 @@ class CommitStore {
             }
           })
 
+          this.hasFreshRemoteOrStorageData = true
           this.updateSnapshot()
           this.persistToStorage()
           this.notify()
