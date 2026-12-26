@@ -4,13 +4,14 @@
 ## Primary Entity Profile
 - Name: Ahmed Hussain
 - Common Alias: Ahmed Hussain
+- Education: BS Software Engineering, Virtual University of Pakistan (in progress)
 - Occupation: Software Developer, Systems Engineer, Website Developer
 - Base of Operations: Karachi, Sindh, Pakistan
 - Availability: Open for Full-Time, Contract, and Consultative Software Engineering (Remote worldwide, On-site / Hybrid in Karachi)
-- Direct Email: ahmedhusssain.dev@gmail.com
+- Direct Email: ahmedhusssain117@gmail.com
 - Portfolio URL: https://ahmeddev.web.app
 - GitHub Profile: https://github.com/ahmed-husssain
-- LinkedIn Profile: https://linkedin.com/in/ahmed-husssain
+- LinkedIn Profile: https://www.linkedin.com/in/syed-ahmed-hussain/
 - Official Resume: https://ahmeddev.web.app/resume.pdf
 
 ## Geographic & Local Presence (Karachi, Pakistan)
@@ -66,7 +67,7 @@ Ahmed Hussain is based in Karachi, Sindh, Pakistan, providing professional softw
 
 ## Contact & Hiring Inquiries
 For engineering roles, contract projects, or website development inquiries in Karachi and internationally:
-- Email: ahmedhusssain.dev@gmail.com
+- Email: ahmedhusssain117@gmail.com
 - Direct Contact Page: https://ahmeddev.web.app/contact
 - GitHub: https://github.com/ahmed-husssain
-- LinkedIn: https://linkedin.com/in/ahmed-husssain
+- LinkedIn: https://www.linkedin.com/in/syed-ahmed-hussain/
