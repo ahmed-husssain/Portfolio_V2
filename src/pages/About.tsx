@@ -41,6 +41,16 @@ export default function About() {
       tag: 'AI Simulator · Aptech Vision Award · Next.js · TypeScript',
     },
     {
+      period: 'PRESENT · IN PROGRESS',
+      role: 'BS Software Engineering',
+      entity: 'Virtual University of Pakistan',
+      badge: 'CURRENT STUDIES',
+      points: [
+        'Currently pursuing a bachelor’s degree in Software Engineering.',
+      ],
+      tag: 'Software Engineering · Undergraduate',
+    },
+    {
       period: '2023 – 2025',
       role: 'Software Engineering Diploma',
       entity: 'Aptech Computer Education Karachi',
@@ -168,7 +178,7 @@ export default function About() {
                   </a>
 
                   <CopyButton
-                    text="ahmedhusssain.dev@gmail.com"
+                    text={CONTACT_CONFIG.email}
                     label="COPY EMAIL"
                     copiedLabel="EMAIL COPIED ✓"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs border border-border bg-page text-foreground font-semibold hover:border-border-strong active:scale-[0.96] transition-all cursor-pointer"
