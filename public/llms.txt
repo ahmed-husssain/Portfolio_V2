@@ -5,13 +5,14 @@
 ## Identity & Professional Summary
 - **Full Name**: Ahmed Hussain
 - **Known As**: Ahmed Hussain
+- **Education**: BS Software Engineering, Virtual University of Pakistan (in progress)
 - **Professional Title**: Software Developer & Website Developer
 - **Location**: Karachi, Sindh, Pakistan (Available for local roles in Karachi, hybrid, and remote worldwide)
 - **Primary Specialization**: Backend API engineering, relational database design, responsive web applications, and clinical healthcare software.
-- **Email**: ahmedhusssain.dev@gmail.com
+- **Email**: ahmedhusssain117@gmail.com
 - **Website**: https://ahmeddev.web.app
 - **GitHub**: https://github.com/ahmed-husssain
-- **LinkedIn**: https://linkedin.com/in/ahmed-husssain
+- **LinkedIn**: https://www.linkedin.com/in/syed-ahmed-hussain/
 - **Resume**: https://ahmeddev.web.app/resume.pdf
 
 ## Core Engineering Capabilities & Tech Stack
