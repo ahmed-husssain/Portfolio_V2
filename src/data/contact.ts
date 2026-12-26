@@ -30,7 +30,7 @@ export interface ContactConfig {
 export const CONTACT_CONFIG: ContactConfig = {
   name: 'Ahmed Hussain',
   title: 'Backend-Focused .NET Developer',
-  email: 'ahmedhusssain.dev@gmail.com',
+  email: 'ahmedhusssain117@gmail.com',
   github: {
     label: 'GitHub',
     handle: '@ahmed-husssain',
@@ -38,8 +38,8 @@ export const CONTACT_CONFIG: ContactConfig = {
   },
   linkedin: {
     label: 'LinkedIn',
-    handle: 'in/ahmed-husssain',
-    url: 'https://linkedin.com/in/ahmed-husssain',
+    handle: 'in/syed-ahmed-hussain',
+    url: 'https://www.linkedin.com/in/syed-ahmed-hussain/',
   },
   location: {
     city: 'Karachi',
