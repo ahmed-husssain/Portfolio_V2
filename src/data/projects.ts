@@ -19,6 +19,9 @@ export interface Project {
   lastCommitLabel?: string
   liveUrl?: string
   githubUrl?: string
+  packageUrl?: string
+  articleUrl?: string
+  imageAlt?: string
   image?: string
   gallery?: string[]
   gallerySlides?: ProjectSlide[]
@@ -32,6 +35,31 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'hookpulse',
+    title: 'HookPulse',
+    category: 'Developer Tools / Webhooks',
+    shortDescription: 'Local-first webhook debugging: capture, inspect, verify supported signatures and replay requests.',
+    description: 'A Node.js CLI and local browser dashboard for debugging webhook handlers. Capture requests even before your application is running, inspect their headers, body and response, then replay after fixing your handler.',
+    technologies: ['Node.js', 'TypeScript', 'CLI', 'HTTP', 'Webhooks'],
+    featured: true,
+    status: 'completed',
+    year: '2026',
+    role: 'Creator & Developer',
+    packageUrl: 'https://www.npmjs.com/package/@ahmedhusssain/hookpulse',
+    articleUrl: 'https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb',
+    image: '/projects/hookpulse/workflow.svg',
+    imageAlt: 'HookPulse local webhook capture and replay workflow diagram',
+    problem: 'When a signed webhook fails during development, triggering a fresh event after every code change slows debugging.',
+    solution: 'Capture a request locally, inspect and verify the supported signature with a test secret, fix your handler and replay the captured request without triggering another provider event.',
+    architecture: [
+      'Capture in catch-only mode or forward to a local application',
+      'Inspect request headers, raw body and handler response',
+      'Verify supported signatures and replay captured requests locally',
+    ],
+    challenges: ['A replay can repeat side effects. Use sandbox events and test handlers; do not use production secrets or customer data.'],
+    outcome: 'Published on npm and tested locally with Express and simulated signed webhooks, including a failed-handler-to-successful-replay example.',
+  },
   {
     slug: 'shifamanagement',
     title: 'ShifaManagement',
@@ -191,14 +219,14 @@ export const PROJECTS: Project[] = [
       'REST APIs',
       'Tailwind CSS',
     ],
-    featured: true,
+    featured: false,
     status: 'live',
     year: '2026',
     lastCommitDate: '2026-09-20T10:44:19Z',
     lastCommitLabel: 'Sep 20, 2026',
     role: 'Lead Full-Stack Developer',
     liveUrl: 'https://mockrithm.me/',
-    githubUrl: 'https://github.com/AhapraxAhmed/mockrithm',
+    githubUrl: 'https://github.com/ahmed-husssain/Mockrithm',
     image: '/projects/mockrithm/slide-1.webp',
     gallery: [
       '/projects/mockrithm/slide-1.webp',
@@ -317,7 +345,7 @@ export const PROJECTS: Project[] = [
     description:
       'Digital library web application featuring normalized relational schemas, session-based authentication, and mobile reader layouts.',
     technologies: ['PHP', 'MySQL', 'Tailwind CSS', 'JavaScript', 'REST APIs'],
-    featured: true,
+    featured: false,
     status: 'live',
     year: '2026',
     lastCommitDate: '2026-10-26T08:22:08Z',

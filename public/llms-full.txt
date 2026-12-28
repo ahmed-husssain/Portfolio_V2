@@ -7,7 +7,7 @@
 - Education: BS Software Engineering, Virtual University of Pakistan (in progress)
 - Occupation: Software Developer, Systems Engineer, Website Developer
 - Base of Operations: Karachi, Sindh, Pakistan
-- Availability: Open for Full-Time, Contract, and Consultative Software Engineering (Remote worldwide, On-site / Hybrid in Karachi)
+- Availability: Open for Full-Time, Contract, and Consultative Software Engineering (Remote)
 - Direct Email: ahmedhusssain117@gmail.com
 - Portfolio URL: https://ahmeddev.web.app
 - GitHub Profile: https://github.com/ahmed-husssain
@@ -56,7 +56,7 @@ Ahmed Hussain is based in Karachi, Sindh, Pakistan, providing professional softw
 
 ### Gallrax ERP / Online Art Gallery
 - URL: https://ahmeddev.web.app/work/online-art-gallery
-- Repository: https://github.com/ahmed-husssain/Online-Art-Gallery-Website
+- Repository: https://github.com/ahmed-husssain/Online-Art-Gallery
 - Problem: Real-time auction bids clashing concurrently, causing lost bids and stale price updates.
 - Engineering Solution: Designed an ASP.NET Core 8 backend paired with SignalR WebSockets for sub-50ms live room broadcasts. Protected auction product updates with EF Core Optimistic Concurrency (`RowVersion`). Designed a background worker with `PeriodicTimer` that settles and closes expired auctions automatically without human intervention.
 
@@ -71,3 +71,9 @@ For engineering roles, contract projects, or website development inquiries in Ka
 - Direct Contact Page: https://ahmeddev.web.app/contact
 - GitHub: https://github.com/ahmed-husssain
 - LinkedIn: https://www.linkedin.com/in/syed-ahmed-hussain/
+
+## Developer Tool: HookPulse
+- Local-first webhook capture, inspection, supported signature verification and replay.
+- npm: https://www.npmjs.com/package/@ahmedhusssain/hookpulse
+- Tutorial: https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb
+- Case study: https://ahmeddev.web.app/work/hookpulse

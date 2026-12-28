@@ -18,14 +18,14 @@ export default function About() {
 
   const timelineItems = [
     {
-      period: 'APR 2026 – PRESENT',
-      role: 'Software Developer (Remote)',
-      entity: 'Shifa Healthcare Karachi',
-      badge: 'CURRENT ROLE · REMOTE',
+      period: 'MAY 2026 – AUG 2026',
+      role: 'Software Developer (Contract, Remote)',
+      entity: 'Shifa Home Health Care',
+      badge: 'COMPLETED CONTRACT · REMOTE',
       points: [
-        'Engineering full-stack clinical operations, dynamic fee billing, and 14-day renewal alerts.',
+        'Built clinical operations workflows, dynamic fee billing, and 14-day care plan renewal alerts.',
         'Engineered automated WhatsApp invoice PDF generation & verified API dispatch pipeline.',
-        'Built PostgreSQL Row-Level Security (RLS) & row locking for zero duplicate invoices.',
+        'Implemented PostgreSQL row-level security and row locking to protect patient data and prevent duplicate invoices.',
       ],
       tag: 'C# · Flutter · Supabase · PostgreSQL · Riverpod',
     },
@@ -51,10 +51,10 @@ export default function About() {
       tag: 'Software Engineering · Undergraduate',
     },
     {
-      period: '2023 – 2025',
-      role: 'Software Engineering Diploma',
+      period: 'IN PROGRESS · EXPECTED 2027',
+      role: 'Aptech Certified Computer Professional (ACCP)',
       entity: 'Aptech Computer Education Karachi',
-      badge: 'ACADEMIC CREDENTIAL',
+      badge: 'CURRENT STUDIES',
       points: [
         'Rigorous diploma training in C#, object-oriented programming, and ASP.NET Core MVC/API.',
         'Extensive practice in relational database design (3NF), SQL Server indexing, and ACID transactions.',
@@ -68,9 +68,9 @@ export default function About() {
       badge: 'STATUS: AVAILABLE',
       points: [
         'Open for full-time backend and full-stack software engineering positions.',
-        'Available for remote roles worldwide and on-site engineering in Karachi.',
+        'Available for remote roles and scoped freelance projects.',
       ],
-      tag: 'Remote Worldwide · Karachi On-Site · Full-Time / Contract',
+      tag: 'Remote · Full-Time / Contract',
     },
   ]
 
@@ -93,7 +93,7 @@ export default function About() {
             </>
           }
           title="Ahmed Hussain"
-          description="Backend and software developer building dependable APIs, relational databases, and full-stack web applications. Currently working remotely for Shifa Healthcare Karachi."
+          description="Backend and software developer building dependable APIs, relational databases, and full-stack web applications. Delivered a healthcare operations and billing application for Shifa Home Health Care during a completed four-month paid contract."
         />
 
         {/* ─── 2. Current Status & Vitals (Open & Immediate) ─── */}
@@ -116,13 +116,13 @@ export default function About() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                   <div className="p-4 rounded-xs bg-page/60 space-y-1">
                     <span className="text-[10px] text-muted uppercase tracking-widest block">
-                      CURRENT ROLE
+                      PROFESSIONAL EXPERIENCE
                     </span>
                     <span className="text-foreground font-semibold text-sm block">
-                      Software Developer (Remote)
+                      Software Developer (Contract)
                     </span>
                     <span className="text-blue-600 dark:text-blue-400 text-xs font-medium block">
-                      Shifa Healthcare Karachi (Apr 2026 – Present)
+                      Shifa Home Health Care (May – Aug 2026)
                     </span>
                   </div>
 
@@ -134,7 +134,7 @@ export default function About() {
                       Karachi, Pakistan (PK)
                     </span>
                     <span className="text-secondary text-xs block">
-                      PKT (UTC+5) · Remote Worldwide & On-site
+                      PKT (UTC+5) · Remote
                     </span>
                   </div>
 
@@ -159,7 +159,7 @@ export default function About() {
                       Open for Engineering Roles
                     </span>
                     <span className="text-secondary text-xs block">
-                      Full-Time, Contract, Remote & On-Site
+                      Remote · Full-Time or Contract
                     </span>
                   </div>
                 </div>
@@ -204,6 +204,32 @@ export default function About() {
                   </a>
                 </div>
               </div>
+            </div>
+          </section>
+        </Reveal>
+
+        <Reveal>
+          <section className="mb-14 sm:mb-20">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3">
+              Open Source Contributions
+            </h2>
+            <p className="text-secondary text-sm sm:text-base mb-6">
+              Selected upstream fixes and regression tests merged into public repositories.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[
+                { name: 'Recordly', description: 'Audio/video sync, decoding and caption fixes', url: 'https://github.com/webadderallorg/Recordly/pulls?q=is%3Apr+author%3Aahmed-husssain+is%3Amerged' },
+                { name: 'create-clubedge-app', description: 'CLI diagnostics and safer scaffolding rollback', url: 'https://github.com/Clubedge/create-clubedge-app/pulls?q=is%3Apr+author%3Aahmed-husssain+is%3Amerged' },
+                { name: 'rea', description: 'CLI JSON input and code analysis fixes', url: 'https://github.com/morluto/rea/pulls?q=is%3Apr+author%3Aahmed-husssain+is%3Amerged' },
+                { name: 'ai-job-search', description: 'Hidden-content detection, scraper and CLI fixes', url: 'https://github.com/ai-job-search-dev/ai-job-search/pulls?q=is%3Apr+author%3Aahmed-husssain+is%3Amerged' },
+              ].map((contribution) => (
+                <a key={contribution.name} href={contribution.url} target="_blank" rel="noopener noreferrer" className="border border-border bg-surface rounded-sm p-4 hover:border-border-strong">
+                  <div className="flex items-center justify-between gap-2 font-mono text-sm font-semibold text-foreground">
+                    {contribution.name}<ExternalLink className="w-4 h-4 pixel-icon text-muted" aria-hidden="true" />
+                  </div>
+                  <p className="text-secondary text-xs sm:text-sm mt-2">{contribution.description}</p>
+                </a>
+              ))}
             </div>
           </section>
         </Reveal>

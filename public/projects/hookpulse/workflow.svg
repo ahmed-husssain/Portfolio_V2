@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="HookPulse workflow diagram: capture, inspect, fix, replay">
+  <rect width="800" height="480" fill="#121821"/>
+  <g font-family="monospace">
+    <text x="48" y="58" fill="#92a7c7" font-size="15" letter-spacing="3">LOCAL WEBHOOK DEBUGGING · WORKFLOW</text>
+    <text x="48" y="118" fill="#f4f6fc" font-size="48" font-weight="bold">HookPulse</text>
+    <text x="48" y="150" fill="#aebbd2" font-size="17">Capture once. Replay after fixing your handler.</text>
+    <g fill="#1c2635" stroke="#536782" stroke-width="1.5">
+      <rect x="48" y="205" width="158" height="96" rx="8"/>
+      <rect x="230" y="205" width="158" height="96" rx="8"/>
+      <rect x="412" y="205" width="158" height="96" rx="8"/>
+      <rect x="594" y="205" width="158" height="96" rx="8"/>
+    </g>
+    <g fill="#e6edf8" font-size="18" font-weight="bold" text-anchor="middle">
+      <text x="127" y="245">Capture</text><text x="309" y="245">Inspect</text><text x="491" y="245">Fix</text><text x="673" y="245">Replay</text>
+    </g>
+    <g fill="#aebbd2" font-size="13" text-anchor="middle">
+      <text x="127" y="270">HTTP request</text><text x="309" y="270">body + headers</text><text x="491" y="270">local handler</text><text x="673" y="270">same capture</text>
+    </g>
+    <g stroke="#7bb4ff" fill="none" stroke-width="2.5" stroke-linecap="round">
+      <path d="M207 253h21m-6-5 6 5-6 5"/><path d="M389 253h21m-6-5 6 5-6 5"/><path d="M571 253h21m-6-5 6 5-6 5"/>
+    </g>
+    <text x="48" y="375" fill="#8ac5ff" font-size="16">npm · @ahmedhusssain/hookpulse</text>
+    <text x="48" y="408" fill="#aebbd2" font-size="13">Conceptual workflow diagram · not a screenshot</text>
+  </g>
+</svg>

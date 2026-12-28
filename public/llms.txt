@@ -7,7 +7,7 @@
 - **Known As**: Ahmed Hussain
 - **Education**: BS Software Engineering, Virtual University of Pakistan (in progress)
 - **Professional Title**: Software Developer & Website Developer
-- **Location**: Karachi, Sindh, Pakistan (Available for local roles in Karachi, hybrid, and remote worldwide)
+- **Location**: Karachi, Sindh, Pakistan (Available for remote opportunities)
 - **Primary Specialization**: Backend API engineering, relational database design, responsive web applications, and clinical healthcare software.
 - **Email**: ahmedhusssain117@gmail.com
 - **Website**: https://ahmeddev.web.app
@@ -34,7 +34,7 @@
    - **Type**: Online artwork marketplace with live auction bidding.
    - **Stack**: C#, ASP.NET Core, EF Core, SQL Server, SignalR WebSockets, React.
    - **Key Achievements**: Eliminated bid collisions using Optimistic Concurrency Control (`RowVersion`), sub-15s auto-settlement background worker (`PeriodicTimer`), and multi-provider OAuth 2.0 with TOTP 2FA.
-   - **Repository**: https://github.com/ahmed-husssain/Online-Art-Gallery-Website
+   - **Repository**: https://github.com/ahmed-husssain/Online-Art-Gallery
 
 3. **Mockrithm**
    - **Type**: Algorithm visualization and technical interview preparation suite.
@@ -69,3 +69,9 @@
 - [Contact](https://ahmeddev.web.app/contact): Direct communication and hiring inquiries.
 - [Full LLM Reference](https://ahmeddev.web.app/llms-full.txt): Comprehensive developer profile for LLM ingestion.
 
+
+## Developer Tool: HookPulse
+- Local-first webhook capture, inspection, supported signature verification and replay.
+- npm: https://www.npmjs.com/package/@ahmedhusssain/hookpulse
+- Tutorial: https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb
+- Case study: https://ahmeddev.web.app/work/hookpulse

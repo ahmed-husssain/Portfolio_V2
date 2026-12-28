@@ -624,7 +624,7 @@ export const BASELINE_COMMITS: Record<string, CommitInfo> = {
     label: 'Oct 8, 2026',
     branch: 'main',
   },
-  'ahapraxahmed/mockrithm': {
+  'ahmed-husssain/mockrithm': {
     sha: '3c85da1',
     isoDate: '2025-06-20T14:30:00Z',
     label: 'Jun 20, 2025',

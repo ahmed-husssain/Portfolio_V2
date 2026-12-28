@@ -15,7 +15,7 @@ const publicSnapshotPath = path.join(rootDir, 'public', 'data', 'github-commits.
 const REPOSITORIES = [
   { owner: 'ahmed-husssain', repo: 'Online-Art-Gallery', branch: 'main' },
   { owner: 'ahmed-husssain', repo: 'ShifaMangementSystem', branch: 'main' },
-  { owner: 'AhapraxAhmed', repo: 'mockrithm', branch: 'main' },
+  { owner: 'ahmed-husssain', repo: 'Mockrithm', branch: 'main' },
   { owner: 'ahmed-husssain', repo: 'HotelMS', branch: 'main' },
   { owner: 'ahmed-husssain', repo: 'E-books', branch: 'main' },
 ]

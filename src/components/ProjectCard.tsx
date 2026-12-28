@@ -45,6 +45,8 @@ function formatCompactDate(label?: string): string {
 /** Editorial serif italic subtitle accent (Snellenberg boutique design) */
 function getProjectEditorialSubtitle(slug: string): string {
   switch (slug) {
+    case 'hookpulse':
+      return 'Webhook Debugger'
     case 'online-art-gallery':
       return 'Live Bids'
     case 'shifamanagement':
@@ -279,7 +281,7 @@ export default function ProjectCard({ project, className = '', index }: ProjectC
                 <img
                   key={src}
                   src={src}
-                  alt={`${project.title} screenshot ${i + 1}`}
+                  alt={project.imageAlt ?? `${project.title} screenshot ${i + 1}`}
                   loading={index === 1 && i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={index === 1 && i === 0 ? 'high' : 'auto'}
                   decoding="async"
@@ -403,6 +405,17 @@ export default function ProjectCard({ project, className = '', index }: ProjectC
                 <Cpu className="w-3.5 h-3.5 pixel-icon text-blue-600 dark:text-blue-400 shrink-0" />
                 <span>SYSTEM FLOW</span>
               </button>
+            ) : project.packageUrl ? (
+              <a
+                href={project.packageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-[11px] font-mono font-semibold rounded-xs border border-border bg-page text-foreground hover:bg-surface-subtle hover:border-border-strong"
+                aria-label={`View npm package for ${project.title}`}
+              >
+                <span>VIEW ON NPM</span>
+                <ExternalLink className="w-3.5 h-3.5 pixel-icon text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              </a>
             ) : project.liveUrl ? (
               <a
                 href={project.liveUrl}
@@ -457,7 +470,7 @@ export default function ProjectCard({ project, className = '', index }: ProjectC
                   <img
                     key={src}
                     src={src}
-                    alt={`${project.title} screenshot ${i + 1}`}
+                    alt={project.imageAlt ?? `${project.title} screenshot ${i + 1}`}
                     loading={index === 1 && i === 0 ? 'eager' : 'lazy'}
                     fetchPriority={index === 1 && i === 0 ? 'high' : 'auto'}
                     decoding="async"
@@ -552,7 +565,18 @@ export default function ProjectCard({ project, className = '', index }: ProjectC
 
           {/* Live Deployment Links Bar */}
           <div className="mt-4 flex items-center justify-between text-xs font-mono pt-3 border-t border-border/60">
-            {project.liveUrl ? (
+            {project.packageUrl ? (
+              <a
+                href={project.packageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-foreground hover:text-secondary font-semibold"
+                aria-label={`View npm package for ${project.title}`}
+              >
+                <span>VIEW ON NPM</span>
+                <ExternalLink className="w-3.5 h-3.5 pixel-icon" aria-hidden="true" />
+              </a>
+            ) : project.liveUrl ? (
               <a
                 href={project.liveUrl}
                 target="_blank"

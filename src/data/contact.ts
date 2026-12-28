@@ -45,7 +45,7 @@ export const CONTACT_CONFIG: ContactConfig = {
     city: 'Karachi',
     country: 'Pakistan',
     timezone: 'Pakistan Standard Time (PKT / UTC+5)',
-    timezoneNote: 'Available for remote and local engineering opportunities.',
+    timezoneNote: 'Available for remote engineering opportunities.',
   },
   availability: {
     status: 'AVAILABLE FOR ENGINEERING ROLES & SELECT WORK',

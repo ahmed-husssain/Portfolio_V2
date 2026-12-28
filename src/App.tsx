@@ -84,7 +84,7 @@ export default function App() {
               <Footer />
             </div>
             <AppToaster />
-            <SpeedInsights />
+            {(import.meta.env.VITE_VERCEL_SPEED_INSIGHTS === 'true' || window.location.hostname.endsWith('.vercel.app')) && <SpeedInsights />}
           </SplashProvider>
         </SmoothScroll>
       </BrowserRouter>

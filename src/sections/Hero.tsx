@@ -33,7 +33,7 @@ export default function Hero({ isRevealed: propIsRevealed }: HeroProps) {
             <span className="pixel-beacon shrink-0" aria-hidden="true" />
             <span className="text-foreground font-semibold text-[10px] sm:text-micro-caps tracking-wide">STATUS: AVAILABLE FOR ROLES & CONTRACTS</span>
             <span className="text-border-strong hidden sm:inline" aria-hidden="true">·</span>
-            <span className="hidden sm:inline">KARACHI, PK (REMOTE & LOCAL)</span>
+            <span className="hidden sm:inline">KARACHI, PK (REMOTE)</span>
           </div>
           <div className="hidden md:flex items-center gap-2">
             <Magnetic strength={0.2} maxDistance={4}>

@@ -151,6 +151,16 @@ export default function ProjectDetail() {
 
           {/* Quick Action Links */}
           <div className="flex flex-wrap items-center gap-3">
+            {project.packageUrl && (
+              <a href={project.packageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-page text-xs sm:text-sm font-mono font-semibold rounded-sm hover:bg-secondary transition-colors">
+                <span>VIEW ON NPM</span><ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
+              </a>
+            )}
+            {project.articleUrl && (
+              <a href={project.articleUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 border border-border bg-surface text-foreground text-xs sm:text-sm font-mono font-semibold rounded-sm hover:border-border-strong transition-colors">
+                <span>READ DEV ARTICLE</span><ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -183,12 +193,12 @@ export default function ProjectDetail() {
             <div className="relative rounded-sm overflow-hidden border border-border bg-surface aspect-[16/9] sm:aspect-[21/9] max-h-[500px]">
               <img
                 src={project.image}
-                alt={`${project.title} Interface & Architecture Preview`}
+                alt={project.imageAlt ?? `${project.title} Interface & Architecture Preview`}
                 className="w-full h-full object-cover object-top"
                 loading="eager"
               />
               <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-page/90 backdrop-blur-sm border border-border text-[10px] font-mono text-muted tracking-wider uppercase rounded-sm">
-                PRODUCTION INTERFACE PREVIEW
+                {project.imageAlt ? 'WORKFLOW DIAGRAM' : 'PRODUCTION INTERFACE PREVIEW'}
               </div>
             </div>
           </div>

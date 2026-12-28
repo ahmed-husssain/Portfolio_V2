@@ -24,7 +24,7 @@ import {
   rankProjects,
   getProjectEffectiveTimestamp,
 } from '../src/lib/github/ranking.ts'
-import type { Project } from '../src/data/projects.ts'
+import { PROJECTS, type Project } from '../src/data/projects.ts'
 
 test('parseRepoSlug: correctly extracts owner and repo across diverse URL formats', () => {
   // Standard GitHub URL
@@ -66,7 +66,7 @@ test('isAllowedRepo: restricts repository access strictly to allowed portfolio r
   assert.equal(isAllowedRepo('AHMED-HUSSSAIN', 'online-art-gallery'), true)
   assert.equal(isAllowedRepo('ahmed-husssain', 'ShifaMangementSystem'), true)
   assert.equal(isAllowedRepo('AHMED-HUSSSAIN', 'shifamangementsystem'), true)
-  assert.equal(isAllowedRepo('AhapraxAhmed', 'mockrithm'), true)
+  assert.equal(isAllowedRepo('ahmed-husssain', 'Mockrithm'), true)
   assert.equal(isAllowedRepo('ahmed-husssain', 'HotelMS'), true)
   assert.equal(isAllowedRepo('ahmed-husssain', 'E-books'), true)
 
@@ -901,3 +901,18 @@ test('Phase 2.5: Client Cache Timing: commitStore invalidates after 30 minutes r
 })
 
 
+
+test('Portfolio highlights shipped developer tool and strongest systems without exposing private source', () => {
+  assert.deepEqual(PROJECTS.filter((project) => project.featured).map((project) => project.slug), [
+    'hookpulse',
+    'shifamanagement',
+    'online-art-gallery',
+  ])
+  const hookpulse = PROJECTS.find((project) => project.slug === 'hookpulse')
+  assert.ok(hookpulse)
+  assert.equal(hookpulse.githubUrl, undefined)
+  assert.equal(hookpulse.liveUrl, undefined)
+  assert.equal(hookpulse.packageUrl, 'https://www.npmjs.com/package/@ahmedhusssain/hookpulse')
+  assert.ok(hookpulse.articleUrl?.startsWith('https://dev.to/'))
+  assert.equal(isAllowedRepo('ahmed-husssain', 'HookPulse'), false)
+})
