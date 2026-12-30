@@ -31,9 +31,26 @@ export default function ProjectDetail() {
     project?.lastCommitDate
   )
 
-  useDocumentTitle(
-    project ? `${project.title} — Architecture & Case Study | Ahmed Hussain` : 'Project Not Found // 404'
-  )
+  const pageTitle = project
+    ? project.slug === 'hookpulse'
+      ? 'HookPulse — Local Webhook Debugger & Replay CLI'
+      : `${project.title} — Case Study`
+    : 'Project Not Found // 404'
+
+  const pageDescription = project
+    ? project.slug === 'hookpulse'
+      ? 'HookPulse is a local-first Node.js CLI and browser dashboard to capture webhooks, inspect payloads, verify signatures, and replay requests.'
+      : project.shortDescription || project.description
+    : undefined
+
+  const canonicalUrl = project ? `https://ahmeddev.web.app/work/${project.slug}` : undefined
+
+  useDocumentTitle(pageTitle, {
+    description: pageDescription,
+    canonicalUrl,
+    ogTitle: project ? `${pageTitle} | Ahmed Hussain` : undefined,
+    ogDescription: pageDescription,
+  })
 
   if (!project) {
     return (
