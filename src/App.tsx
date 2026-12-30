@@ -10,7 +10,6 @@ import MagneticCursor from './components/motion/MagneticCursor'
 import { preloadPrimaryRoutesOnIdle } from './lib/router/prefetch'
 
 import { SplashProvider } from './components/SplashLoader'
-import { SpeedInsights } from '@vercel/speed-insights/react'
 import AppToaster from './components/ui/AppToaster'
 
 // Critical Homepage kept in initial bundle
@@ -84,7 +83,6 @@ export default function App() {
               <Footer />
             </div>
             <AppToaster />
-            {(import.meta.env.VITE_VERCEL_SPEED_INSIGHTS === 'true' || window.location.hostname.endsWith('.vercel.app')) && <SpeedInsights />}
           </SplashProvider>
         </SmoothScroll>
       </BrowserRouter>
