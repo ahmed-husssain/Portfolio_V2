@@ -11,6 +11,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 const snapshotPath = path.join(rootDir, 'src', 'data', 'github-commits-snapshot.json')
 const publicSnapshotPath = path.join(rootDir, 'public', 'data', 'github-commits.json')
+const baselinePath = process.env.COMMITS_BASELINE_PATH
+  ? path.resolve(process.env.COMMITS_BASELINE_PATH)
+  : snapshotPath
 
 const REPOSITORIES = [
   { owner: 'ahmed-husssain', repo: 'Online-Art-Gallery', branch: 'main' },
@@ -40,8 +43,8 @@ async function sync() {
   // Read existing snapshot for fallback
   let existing = { commits: {}, lastRefreshed: Date.now() }
   try {
-    if (fs.existsSync(snapshotPath)) {
-      existing = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8'))
+    if (fs.existsSync(baselinePath)) {
+      existing = JSON.parse(fs.readFileSync(baselinePath, 'utf-8'))
     }
   } catch {
     // ignore

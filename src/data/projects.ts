@@ -50,6 +50,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     status: 'completed',
     year: '2026',
+    lastCommitDate: '2026-12-30T20:00:00Z',
     role: 'Creator & Developer',
     packageUrl: 'https://www.npmjs.com/package/@ahmedhusssain/hookpulse',
     articleUrl: 'https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb',

@@ -15,6 +15,8 @@ interface StoredCache {
 
 const CLIENT_CACHE_KEY = 'portfolio_github_commits_v2'
 const CLIENT_CACHE_TTL_MS = 30 * 60 * 1000 // 30 minutes client cache (CDN protects origin; client catches updates within 30m)
+export const REMOTE_COMMITS_URL =
+  'https://raw.githubusercontent.com/ahmed-husssain/Portfolio_V2/commits-data/github-commits.json'
 
 class CommitStore {
   private memoryCache = new Map<string, ClientCommitData>()
@@ -157,41 +159,39 @@ class CommitStore {
 
     this.inFlightPromise = (async () => {
       try {
-        let res: Response | null = null
+        let json: { commits?: Record<string, ClientCommitData> } | null = null
 
-        // 1. Static JSON endpoint on Firebase Hosting CDN
-        try {
-          const staticRes = await fetch('/data/github-commits.json', {
-            headers: { Accept: 'application/json' },
-          })
-          if (staticRes.ok && staticRes.headers.get('content-type')?.includes('application/json')) {
-            res = staticRes
-          }
-        } catch {
-          // ignore static fallback error
-        }
-
-        // 2. Fallback to API route (Vercel serverless or local preview)
-        if (!res) {
+        const tryFetchJson = async (url: string, allowTextPlain: boolean) => {
           try {
-            const apiRes = await fetch('/api/github-commits', {
+            const response = await fetch(url, {
               headers: { Accept: 'application/json' },
             })
-            if (apiRes.ok && apiRes.headers.get('content-type')?.includes('application/json')) {
-              res = apiRes
-            }
+            if (!response.ok) return null
+            const contentType = (response.headers.get('content-type') || '').toLowerCase()
+            if (contentType.includes('text/html')) return null
+            if (!allowTextPlain && !contentType.includes('application/json')) return null
+
+            const rawText = await response.text()
+            return JSON.parse(rawText) as { commits?: Record<string, ClientCommitData> }
           } catch {
-            // ignore API fallback error
+            return null
           }
         }
 
-        if (!res) return
+        // 1. GitHub Raw CDN (`commits-data` branch) — updates without Firebase rebuilds
+        json = await tryFetchJson(REMOTE_COMMITS_URL, true)
 
-        const json = (await res.json()) as {
-          commits?: Record<string, ClientCommitData>
+        // 2. Fallback to static JSON hosted on Firebase CDN
+        if (!json) {
+          json = await tryFetchJson('/data/github-commits.json', false)
         }
 
-        if (json.commits && typeof json.commits === 'object') {
+        // 3. Fallback to API route (local dev or serverless)
+        if (!json) {
+          json = await tryFetchJson('/api/github-commits', false)
+        }
+
+        if (json?.commits && typeof json.commits === 'object') {
           Object.entries(json.commits).forEach(([key, commit]) => {
             if (commit?.isoDate) {
               const label = commit.label || formatCommitDate(commit.isoDate)

@@ -915,4 +915,62 @@ test('Portfolio highlights shipped developer tool and strongest systems without 
   assert.equal(hookpulse.packageUrl, 'https://www.npmjs.com/package/@ahmedhusssain/hookpulse')
   assert.ok(hookpulse.articleUrl?.startsWith('https://dev.to/'))
   assert.equal(isAllowedRepo('ahmed-husssain', 'HookPulse'), false)
+  assert.ok(getProjectEffectiveTimestamp(hookpulse) > 0)
+})
+
+test('commitStore: parses text/plain JSON from raw CDN and falls back to /data/github-commits.json on failure', async () => {
+  commitStore.resetForTesting()
+  const originalFetch = globalThis.fetch
+  const requestedUrls: string[] = []
+
+  globalThis.fetch = async (input) => {
+    const url = String(input)
+    requestedUrls.push(url)
+    if (url.includes('raw.githubusercontent.com')) {
+      return new Response('unavailable', { status: 503 })
+    }
+    return new Response(
+      JSON.stringify({
+        commits: {
+          'ahmed-husssain/hotelms': {
+            sha: 'fallback-sha',
+            isoDate: '2026-12-21T13:14:14Z',
+            label: 'Dec 21, 2026',
+            branch: 'main',
+          },
+        },
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
+  try {
+    await commitStore.ensureLoaded()
+    assert.ok(requestedUrls[0]?.includes('raw.githubusercontent.com'))
+    assert.equal(requestedUrls[1], '/data/github-commits.json')
+    assert.equal(commitStore.get('ahmed-husssain', 'hotelms')?.sha, 'fallback-sha')
+
+    commitStore.resetForTesting()
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify({
+          commits: {
+            'ahmed-husssain/hotelms': {
+              sha: 'e2ec773',
+              isoDate: '2026-12-21T13:14:14Z',
+              label: 'Dec 21, 2026',
+              branch: 'main',
+            },
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+      )
+
+    await commitStore.ensureLoaded()
+    const hotel = commitStore.get('ahmed-husssain', 'hotelms')
+    assert.equal(hotel?.sha, 'e2ec773')
+    assert.equal(hotel?.label, 'Dec 21, 2026')
+  } finally {
+    globalThis.fetch = originalFetch
+  }
 })
