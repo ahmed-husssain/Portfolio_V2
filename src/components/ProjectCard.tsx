@@ -252,12 +252,16 @@ export default function ProjectCard({ project, className = '', index }: ProjectC
               </span>
             </div>
 
-            {commitLabel && (
+            {commitLabel ? (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-2xs border border-border/80 bg-surface/90 text-[10px] font-mono text-secondary shrink-0">
                 <GitCommit className="w-3 h-3 pixel-icon text-blue-600 dark:text-blue-400 shrink-0" />
                 <span className="text-foreground font-semibold">{formatCompactDate(commitLabel)}</span>
               </span>
-            )}
+            ) : project.packageUrl ? (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-2xs border border-border/80 bg-surface/90 text-[10px] font-mono text-secondary shrink-0">
+                <span className="text-foreground font-semibold">NPM: PUBLISHED</span>
+              </span>
+            ) : null}
           </div>
 
           {/* Project Title + Editorial Italic Accent */}
@@ -659,7 +663,7 @@ export default function ProjectCard({ project, className = '', index }: ProjectC
                 </Magnetic>
               )}
 
-              {commitLabel && (
+              {commitLabel ? (
                 <span
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded-2xs bg-surface-subtle text-[10px] font-mono text-secondary shrink-0"
                   title={`Last commit: ${commitLabel}`}
@@ -668,7 +672,15 @@ export default function ProjectCard({ project, className = '', index }: ProjectC
                   <span className="text-muted">COMMIT:</span>
                   <span className="text-foreground font-semibold">{commitLabel}</span>
                 </span>
-              )}
+              ) : project.packageUrl ? (
+                <span
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-2xs bg-surface-subtle text-[10px] font-mono text-secondary shrink-0"
+                  title="Published npm package"
+                >
+                  <span className="text-muted">NPM:</span>
+                  <span className="text-foreground font-semibold">PUBLISHED</span>
+                </span>
+              ) : null}
             </div>
           </div>
 

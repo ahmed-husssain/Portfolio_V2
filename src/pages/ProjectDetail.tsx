@@ -127,12 +127,17 @@ export default function ProjectDetail() {
             <div className="flex items-center gap-2">
               <span className="pixel-beacon" aria-hidden="true" />
               <span>{project.status || 'PRODUCTION'}</span>
-              {commitLabel && (
+              {commitLabel ? (
                 <>
                   <span>·</span>
                   <span className="text-foreground font-semibold">COMMIT: {commitLabel}</span>
                 </>
-              )}
+              ) : project.packageUrl ? (
+                <>
+                  <span>·</span>
+                  <span className="text-foreground font-semibold">NPM: PUBLISHED</span>
+                </>
+              ) : null}
               {project.year && (
                 <>
                   <span>·</span>
