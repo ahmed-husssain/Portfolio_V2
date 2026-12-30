@@ -4,7 +4,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://ahmeddev.web.app/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,7 +17,7 @@
   <!-- Work Catalog -->
   <url>
     <loc>https://ahmeddev.web.app/work</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -149,11 +149,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- Project: HookPulse -->
   <url>
     <loc>https://ahmeddev.web.app/work/hookpulse</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ahmeddev.web.app/projects/hookpulse/dashboard.png</image:loc>
+      <image:title>HookPulse — Local Webhook Debugger &amp; Replay CLI</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ahmeddev.web.app/writing/hookpulse</loc>
