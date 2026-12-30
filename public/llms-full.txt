@@ -47,6 +47,12 @@ Ahmed Hussain is based in Karachi, Sindh, Pakistan, providing professional softw
 - Two-Factor Authentication: Time-based One-Time Password (TOTP) algorithm using RFC 6238 and QR code provisioning via OtpNet.
 
 ## Project Case Studies & Engineering Evidence
+### HookPulse
+- URL: https://ahmeddev.web.app/work/hookpulse
+- npm Package: https://www.npmjs.com/package/@ahmedhusssain/hookpulse
+- Tutorial: https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb
+- Summary: Local-first Node.js CLI and browser dashboard to capture webhooks locally, inspect headers, raw body, and handler responses, verify supported signatures, and replay the captured request without triggering a fresh provider event.
+
 ### Shifa Management System (SMS)
 - URL: https://ahmeddev.web.app/work/shifamanagement
 - Repository: https://github.com/ahmed-husssain/ShifaMangementSystem
@@ -58,22 +64,22 @@ Ahmed Hussain is based in Karachi, Sindh, Pakistan, providing professional softw
 - URL: https://ahmeddev.web.app/work/online-art-gallery
 - Repository: https://github.com/ahmed-husssain/Online-Art-Gallery
 - Problem: Real-time auction bids clashing concurrently, causing lost bids and stale price updates.
-- Engineering Solution: Designed an ASP.NET Core 8 backend paired with SignalR WebSockets for sub-50ms live room broadcasts. Protected auction product updates with EF Core Optimistic Concurrency (`RowVersion`). Designed a background worker with `PeriodicTimer` that settles and closes expired auctions automatically without human intervention.
+- Engineering Solution: Built an ASP.NET Core backend with SignalR WebSockets for live price broadcasts. Protected auction product updates with EF Core Optimistic Concurrency (`RowVersion`). Built a background worker with `PeriodicTimer` that settles and closes expired auctions automatically without human intervention.
+
+### Stayza — Hotel Management System
+- URL: https://ahmeddev.web.app/work/hotelms
+- Live App: https://stayza.web.app
+- Repository: https://github.com/ahmed-husssain/HotelMS
+- Summary: MERN hotel booking and property operations platform covering 18 suites across 4 locations with 5-minute checkout holds, 30% Safepay deposits, PDFKit invoices, Socket.IO room sync, and Guest, Reception, Housekeeping, and Admin views.
 
 ### Mockrithm
 - URL: https://ahmeddev.web.app/work/mockrithm
 - Distinction: Runner-Up at Aptech Vision 2025 competition.
-- Purpose: Interactive algorithmic visualization tool helping students and developers prepare for coding interviews by stepping through complex sorting, searching, and graph traversals frame-by-frame.
+- Purpose: AI technical interview preparation platform with voice transcription, an in-browser code editor, and structured feedback summaries.
 
 ## Contact & Hiring Inquiries
 For engineering roles, contract projects, or website development inquiries in Karachi and internationally:
 - Email: ahmedhusssain117@gmail.com
-- Direct Contact Page: https://ahmeddev.web.app/contact
+- Direct Contact Page: https://ahmeddev.web.app/about#contact
 - GitHub: https://github.com/ahmed-husssain
 - LinkedIn: https://www.linkedin.com/in/syed-ahmed-hussain/
-
-## Developer Tool: HookPulse
-- Local-first webhook capture, inspection, supported signature verification and replay.
-- npm: https://www.npmjs.com/package/@ahmedhusssain/hookpulse
-- Tutorial: https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb
-- Case study: https://ahmeddev.web.app/work/hookpulse

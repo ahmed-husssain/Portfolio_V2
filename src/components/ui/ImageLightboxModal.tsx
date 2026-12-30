@@ -153,7 +153,7 @@ export default function ImageLightboxModal({
 
       {/* 3. Hero Diagram Image (Centered in Viewport, Maximum Optical Room) */}
       <main
-        className={`relative z-10 flex-1 w-full flex items-center justify-center py-2 sm:py-4 transition-all duration-250 pointer-events-auto ${
+        className={`relative z-10 flex-1 min-h-0 w-full flex items-center justify-center py-2 sm:py-3 transition-all duration-250 pointer-events-auto ${
           active ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.95]'
         }`}
         style={{
@@ -164,13 +164,13 @@ export default function ImageLightboxModal({
         <img
           src={src}
           alt={alt || displayTitle}
-          className="max-h-[78vh] sm:max-h-[82vh] max-w-[94vw] w-auto h-auto object-contain rounded-xl border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] cursor-zoom-out"
+          className="max-h-[70vh] sm:max-h-[74vh] max-w-[94vw] w-auto h-auto object-contain rounded-xl border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] cursor-zoom-out"
         />
       </main>
 
       {/* 4. Floating Minimal Bottom Telemetry Pill */}
       <footer
-        className={`relative z-20 px-4 py-1.5 rounded-full bg-neutral-900/80 backdrop-blur-xl border border-white/10 text-white/70 text-xs font-mono text-center max-w-[90vw] truncate shadow-2xl pointer-events-none transition-all duration-200 ${
+        className={`relative z-20 shrink-0 px-4 py-1.5 rounded-full bg-neutral-900/80 backdrop-blur-xl border border-white/10 text-white/70 text-xs font-mono text-center max-w-[90vw] truncate shadow-2xl pointer-events-none transition-all duration-200 ${
           active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
         }`}
       >

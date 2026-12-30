@@ -17,39 +17,45 @@
 
 ## Core Engineering Capabilities & Tech Stack
 - **Backend Languages & Frameworks**: C#, .NET, ASP.NET Core (Web API & MVC), Entity Framework Core (EF Core), LINQ, CQRS (MediatR), SignalR WebSockets, BackgroundService / PeriodicTimer.
-- **Relational Databases & Persistence**: Microsoft SQL Server, PostgreSQL, Supabase, Database Normalization, B-Tree Covering Indexes, Optimistic Concurrency Control (RowVersion / OCC), PostgreSQL row-level locks (`SELECT ... FOR UPDATE`), Row Level Security (RLS).
-- **Mobile & Cross-Platform**: Flutter, Dart, Riverpod, Supabase Realtime, Offline-first syncing.
-- **Frontend & Web Development**: React, TypeScript, Tailwind CSS, HTML5, CSS3, Vite, RESTful API consumption.
+- **Relational Databases & Persistence**: Microsoft SQL Server, PostgreSQL, Supabase, Database Normalization, Non-Clustered Indexes, Optimistic Concurrency Control (`RowVersion`), PostgreSQL row-level locks (`SELECT ... FOR UPDATE`), Row Level Security (RLS).
+- **Mobile & Cross-Platform**: Flutter, Dart, Riverpod, Supabase Realtime.
+- **Frontend & Web Development**: React, TypeScript, Tailwind CSS, HTML5, CSS3, Vite, REST APIs.
 - **Security & Identity**: ASP.NET Core Identity, OAuth 2.0 (Google, GitHub, Discord), TOTP Two-Factor Authentication (OtpNet), Role-Based Access Control (RBAC).
-- **Architecture Paradigms**: Clean Architecture, Domain-Driven Design (DDD) principles, Idempotent API design (`X-Idempotency-Key`), Event-driven updates.
+- **Architecture & Practices**: CQRS with MediatR, Duplicate-Submission Prevention, Background Services.
 
 ## Verified Production Systems & Projects
-1. **Shifa Management System (SMS)**
+1. **HookPulse**
+   - **Type**: Local-first Node.js CLI and browser dashboard for webhook capture, payload inspection, signature verification, and request replay.
+   - **Case Study**: https://ahmeddev.web.app/work/hookpulse
+   - **npm**: https://www.npmjs.com/package/@ahmedhusssain/hookpulse
+   - **Tutorial**: https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb
+
+2. **Shifa Management System (SMS)**
    - **Type**: Clinical Operations, Patient Intake & Billing Platform for Shifa Home Health Care.
    - **Stack**: Flutter, Dart, Supabase, PostgreSQL with Row Level Security, Riverpod.
-   - **Key Achievements**: Consolidated 14-day dynamic care plan renewals, automated WhatsApp invoice dispatch, zero duplicate financial sequences via PostgreSQL atomic sequence locking (`FOR UPDATE`).
+   - **Key Achievements**: Automated 14-day care plan renewals, WhatsApp invoice dispatch, and duplicate-free invoice numbering via PostgreSQL row locking (`FOR UPDATE`).
    - **Repository**: https://github.com/ahmed-husssain/ShifaMangementSystem
 
-2. **Gallrax ERP (Online Art Gallery & Real-Time Auction Platform)**
+3. **Gallrax ERP (Online Art Gallery & Real-Time Auction Platform)**
    - **Type**: Online artwork marketplace with live auction bidding.
    - **Stack**: C#, ASP.NET Core, EF Core, SQL Server, SignalR WebSockets, React.
-   - **Key Achievements**: Eliminated bid collisions using Optimistic Concurrency Control (`RowVersion`), sub-15s auto-settlement background worker (`PeriodicTimer`), and multi-provider OAuth 2.0 with TOTP 2FA.
+   - **Key Achievements**: Handled simultaneous bids cleanly using Optimistic Concurrency Control (`RowVersion`), automated 15s auction closing via BackgroundService, and multi-provider OAuth 2.0 with TOTP 2FA.
    - **Repository**: https://github.com/ahmed-husssain/Online-Art-Gallery
 
-3. **Mockrithm**
-   - **Type**: Algorithm visualization and technical interview preparation suite.
-   - **Award**: Runner-Up at **Aptech Vision 2025** among 50+ competing institutions.
-   - **Stack**: JavaScript, Data Structures & Algorithms, Interactive Canvas/DOM manipulation.
+4. **Mockrithm**
+   - **Type**: AI technical interview practice platform.
+   - **Award**: Runner-Up at **Aptech Vision 2025**.
+   - **Stack**: Next.js, React, Firebase, Tailwind CSS.
 
-4. **Stayza — Hotel Management System**
+5. **Stayza — Hotel Management System**
    - **Type**: Hotel booking and property operations platform (18 suites across 4 locations) with 5-minute checkout holds, 30% Safepay deposits, PDF invoices, and live room tracking.
    - **Live URL**: https://stayza.web.app
    - **Repository**: https://github.com/ahmed-husssain/HotelMS
    - **Stack**: React, Node.js, Express, MongoDB, Socket.IO, Safepay, PDFKit, Tailwind CSS.
 
-5. **E-Books Commerce Platform**
-   - **Type**: Digital book catalog and order processing management.
-   - **Stack**: C#, ASP.NET Core MVC, SQL Server.
+6. **E-Books Commerce Platform**
+   - **Type**: Digital book catalog and reading portal.
+   - **Stack**: PHP, MySQL, Tailwind CSS, JavaScript.
 
 ## Services Offered in Karachi & Globally
 - **Custom Website Development**: Building fast, SEO-optimized, responsive web applications and corporate websites.
@@ -65,13 +71,7 @@
 ## Canonical Links
 - [Portfolio Homepage](https://ahmeddev.web.app/): Main portfolio site showcasing software engineering work.
 - [Work & Projects](https://ahmeddev.web.app/work): Production systems, architecture flows, and case studies.
-- [About Me](https://ahmeddev.web.app/about): Technical trajectory, core stack, and engineering philosophy.
-- [Contact](https://ahmeddev.web.app/contact): Direct communication and hiring inquiries.
+- [About Me](https://ahmeddev.web.app/about): Background, core stack, and contact channels.
 - [Full LLM Reference](https://ahmeddev.web.app/llms-full.txt): Comprehensive developer profile for LLM ingestion.
-
-
-## Developer Tool: HookPulse
-- Local-first webhook capture, inspection, supported signature verification and replay.
-- npm: https://www.npmjs.com/package/@ahmedhusssain/hookpulse
 - Tutorial: https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb
 - Case study: https://ahmeddev.web.app/work/hookpulse
