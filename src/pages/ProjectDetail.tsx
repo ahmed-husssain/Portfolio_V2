@@ -10,6 +10,7 @@ import {
   Image,
   Github,
 } from 'pixelarticons/react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Container from '../components/ui/Container'
 import { PROJECTS } from '../data/projects'
@@ -17,11 +18,14 @@ import { CASE_STUDIES } from '../data/caseStudies'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import ArchitectureVisualizer from '../components/ArchitectureVisualizer'
 import BackLink from '../components/ui/BackLink'
+import CopyButton from '../components/ui/CopyButton'
+import ImageLightboxModal from '../components/ui/ImageLightboxModal'
 import { useGitHubCommit } from '../hooks/useGitHubCommit'
 import ProjectCarousel from '../components/ProjectCarousel'
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>()
+  const [isImageLightboxOpen, setIsImageLightboxOpen] = useState(false)
   const project = PROJECTS.find((p) => p.slug === slug)
   const caseStudy = slug ? CASE_STUDIES[slug] : undefined
 
@@ -167,58 +171,114 @@ export default function ProjectDetail() {
           </div>
 
           {/* Quick Action Links */}
-          <div className="flex flex-wrap items-center gap-3">
-            {project.packageUrl && (
-              <a href={project.packageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-page text-xs sm:text-sm font-mono font-semibold rounded-sm hover:bg-secondary transition-colors">
-                <span>VIEW ON NPM</span><ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
-              </a>
-            )}
-            {project.articleUrl && (
-              <a href={project.articleUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 border border-border bg-surface text-foreground text-xs sm:text-sm font-mono font-semibold rounded-sm hover:border-border-strong transition-colors">
-                <span>READ DEV ARTICLE</span><ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-page text-xs sm:text-sm font-mono font-semibold rounded-sm hover:bg-secondary transition-colors"
-              >
-                <span>VISIT PRODUCTION SYSTEM</span>
-                <ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
-              </a>
-            )}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {project.packageUrl && (
+                <a href={project.packageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-page text-xs sm:text-sm font-mono font-semibold rounded-sm hover:bg-secondary transition-colors">
+                  <span>VIEW ON NPM</span><ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
+                </a>
+              )}
+              {project.articleUrl && (
+                <a href={project.articleUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 border border-border bg-surface text-foreground text-xs sm:text-sm font-mono font-semibold rounded-sm hover:border-border-strong transition-colors">
+                  <span>READ DEV ARTICLE</span><ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-page text-xs sm:text-sm font-mono font-semibold rounded-sm hover:bg-secondary transition-colors"
+                >
+                  <span>VISIT PRODUCTION SYSTEM</span>
+                  <ExternalLink className="w-4 h-4 pixel-icon" aria-hidden="true" />
+                </a>
+              )}
 
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-border bg-surface text-foreground text-xs sm:text-sm font-mono font-semibold rounded-sm hover:border-border-strong transition-colors"
-              >
-                <Github className="w-4 h-4 pixel-icon" />
-                <span>INSPECT REPOSITORY</span>
-              </a>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-border bg-surface text-foreground text-xs sm:text-sm font-mono font-semibold rounded-sm hover:border-border-strong transition-colors"
+                >
+                  <Github className="w-4 h-4 pixel-icon" />
+                  <span>INSPECT REPOSITORY</span>
+                </a>
+              )}
+            </div>
+
+            {project.installCommand && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 w-full sm:w-fit max-w-full px-3 py-2.5 sm:py-2 bg-surface border border-border rounded-sm font-mono text-[11px] sm:text-xs">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-muted select-none shrink-0" aria-hidden="true">$</span>
+                  <code className="text-foreground break-all sm:break-normal sm:whitespace-nowrap select-all">
+                    {project.installCommand}
+                  </code>
+                </div>
+                <CopyButton
+                  text={project.installCommand}
+                  label="COPY"
+                  copiedLabel="COPIED"
+                  title={`Copy ${project.installCommand}`}
+                  className="self-end sm:self-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 border border-border bg-page text-foreground text-xs font-mono rounded-xs hover:border-border-strong active:scale-[0.96] transition-[transform,border-color,background-color] duration-100 ease-out cursor-pointer select-none"
+                />
+              </div>
             )}
           </div>
         </header>
 
         {/* Project Visual Display Banner (if image exists) */}
         {project.image && (
-          <div className="mb-14 sm:mb-20">
-            <div className="relative rounded-sm overflow-hidden border border-border bg-surface aspect-[16/9] sm:aspect-[21/9] max-h-[500px]">
-              <img
-                src={project.image}
-                alt={project.imageAlt ?? `${project.title} Interface & Architecture Preview`}
-                className="w-full h-full object-cover object-top"
-                loading="eager"
-              />
-              <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-page/90 backdrop-blur-sm border border-border text-[10px] font-mono text-muted tracking-wider uppercase rounded-sm">
-                {project.imageAlt ? 'WORKFLOW DIAGRAM' : 'PRODUCTION INTERFACE PREVIEW'}
-              </div>
+          <figure className="mb-14 sm:mb-20">
+            <div
+              className={`relative rounded-sm overflow-hidden border border-border bg-surface ${
+                project.imageCaption
+                  ? ''
+                  : 'aspect-[16/9] sm:aspect-[21/9] max-h-[500px]'
+              }`}
+            >
+              {project.imageCaption ? (
+                <button
+                  type="button"
+                  onClick={() => setIsImageLightboxOpen(true)}
+                  className="w-full block text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+                  aria-label={`Expand ${project.title} screenshot`}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt ?? `${project.title} Interface & Architecture Preview`}
+                    className="w-full h-auto block"
+                    loading="eager"
+                  />
+                </button>
+              ) : (
+                <>
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt ?? `${project.title} Interface & Architecture Preview`}
+                    className="w-full h-full object-cover object-top"
+                    loading="eager"
+                  />
+                  <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-page/90 backdrop-blur-sm border border-border text-[10px] font-mono text-muted tracking-wider uppercase rounded-sm">
+                    PRODUCTION INTERFACE PREVIEW
+                  </div>
+                </>
+              )}
             </div>
-          </div>
+            {project.imageCaption && (
+              <figcaption className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-muted leading-relaxed">
+                <span>{project.imageCaption}</span>
+                <button
+                  type="button"
+                  onClick={() => setIsImageLightboxOpen(true)}
+                  className="self-start sm:self-auto shrink-0 text-[11px] font-mono font-semibold text-foreground hover:underline cursor-pointer"
+                >
+                  EXPAND SCREENSHOT ↗
+                </button>
+              </figcaption>
+            )}
+          </figure>
         )}
 
         {/* ─── Case Study Narrative Flow ─── */}
@@ -331,6 +391,24 @@ export default function ProjectDetail() {
                   </li>
                 ))}
               </ul>
+
+              {project.workflowDiagram && (
+                <figure className="pt-2">
+                  <div className="rounded-sm overflow-hidden border border-border bg-surface">
+                    <img
+                      src={project.workflowDiagram}
+                      alt={project.workflowDiagramAlt ?? `${project.title} capture-to-replay workflow diagram`}
+                      className="w-full h-auto block"
+                      loading="lazy"
+                    />
+                  </div>
+                  {project.workflowDiagramCaption && (
+                    <figcaption className="mt-2.5 text-xs font-mono text-muted leading-relaxed">
+                      {project.workflowDiagramCaption}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
             </section>
           )}
 
@@ -496,6 +574,16 @@ export default function ProjectDetail() {
           </nav>
         </div>
       </Container>
+
+      {project.image && (
+        <ImageLightboxModal
+          isOpen={isImageLightboxOpen}
+          onClose={() => setIsImageLightboxOpen(false)}
+          src={project.image}
+          alt={project.imageAlt ?? `${project.title} Interface & Architecture Preview`}
+          caption={project.imageCaption}
+        />
+      )}
     </article>
   )
 }

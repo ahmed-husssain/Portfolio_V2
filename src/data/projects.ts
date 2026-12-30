@@ -21,8 +21,13 @@ export interface Project {
   githubUrl?: string
   packageUrl?: string
   articleUrl?: string
+  installCommand?: string
   imageAlt?: string
+  imageCaption?: string
   image?: string
+  workflowDiagram?: string
+  workflowDiagramAlt?: string
+  workflowDiagramCaption?: string
   gallery?: string[]
   gallerySlides?: ProjectSlide[]
   role?: string
@@ -48,8 +53,13 @@ export const PROJECTS: Project[] = [
     role: 'Creator & Developer',
     packageUrl: 'https://www.npmjs.com/package/@ahmedhusssain/hookpulse',
     articleUrl: 'https://dev.to/syed_ahmed_66418e99b34665/capture-once-replay-after-fixing-your-webhook-handler-mb',
-    image: '/projects/hookpulse/workflow.svg',
-    imageAlt: 'HookPulse local webhook capture and replay workflow diagram',
+    installCommand: 'npm install -g @ahmedhusssain/hookpulse',
+    image: '/projects/hookpulse/dashboard.png',
+    imageAlt: 'HookPulse local dashboard showing a captured POST /webhooks/stripe?env=test request (200 OK, 35ms), Replay and Verify tabs, and the JSON payload for evt_demo_001',
+    imageCaption: 'HookPulse local dashboard inspecting a captured POST /webhooks/stripe?env=test webhook (200, 35ms), with Replay, Copy cURL, Verify, and JSON body tabs.',
+    workflowDiagram: '/projects/hookpulse/workflow.svg',
+    workflowDiagramAlt: 'Conceptual workflow diagram showing the four-step HookPulse local debugging loop: Capture HTTP request, Inspect body and headers, Fix local handler, and Replay the same capture',
+    workflowDiagramCaption: 'Capture-to-replay workflow diagram (conceptual overview): capture a webhook once locally, inspect headers and raw body, fix your handler, and replay the saved capture.',
     problem: 'When a signed webhook fails during development, triggering a fresh event after every code change slows debugging.',
     solution: 'Capture a request locally, inspect and verify the supported signature with a test secret, fix your handler and replay the captured request without triggering another provider event.',
     architecture: [
@@ -58,7 +68,7 @@ export const PROJECTS: Project[] = [
       'Verify supported signatures and replay captured requests locally',
     ],
     challenges: ['A replay can repeat side effects. Use sandbox events and test handlers; do not use production secrets or customer data.'],
-    outcome: 'Published on npm and tested locally with Express and simulated signed webhooks, including a failed-handler-to-successful-replay example.',
+    outcome: 'Published @ahmedhusssain/hookpulse on npm and verified the end-to-end local loop against an Express webhook handler with simulated signed requests: capture a test webhook, inspect the failing handler response and raw payload in the dashboard, fix the handler code, and click Replay to re-send the exact captured request and confirm a 200 response without triggering a new provider event.',
   },
   {
     slug: 'shifamanagement',
