@@ -65,6 +65,8 @@ function getProjectEditorialSubtitle(slug: string): string {
 /** Live status telemetry badge text */
 function getProjectLiveBadge(project: Project): string {
   switch (project.slug) {
+    case 'hookpulse':
+      return 'npm Package · Local CLI & Dashboard'
     case 'online-art-gallery':
       return 'SignalR WebSocket Stream'
     case 'shifamanagement':
@@ -83,6 +85,8 @@ function getProjectLiveBadge(project: Project): string {
 /** Micro-tag for mobile cover vignette */
 function getProjectCategoryTag(project: Project): string {
   switch (project.slug) {
+    case 'hookpulse':
+      return '// LOCAL WEBHOOK DEBUGGER'
     case 'online-art-gallery':
       return '// LIVE AUCTIONS & WEBSOCKETS'
     case 'shifamanagement':
@@ -101,6 +105,8 @@ function getProjectCategoryTag(project: Project): string {
 /** Micro safeguard headline */
 function getSafeguardLabel(slug: string): string {
   switch (slug) {
+    case 'hookpulse':
+      return 'CAPTURE & REPLAY'
     case 'online-art-gallery':
       return 'BID PROTECTION'
     case 'shifamanagement':
@@ -119,6 +125,8 @@ function getSafeguardLabel(slug: string): string {
 /** Specification table Row 1 label */
 function getSpecLabel1(slug: string): string {
   switch (slug) {
+    case 'hookpulse':
+      return 'CAPTURE'
     case 'online-art-gallery':
       return 'BID CONFLICTS'
     case 'mockrithm':
@@ -135,6 +143,8 @@ function getSpecLabel1(slug: string): string {
 /** Specification table Row 2 label */
 function getSpecLabel2(slug: string): string {
   switch (slug) {
+    case 'hookpulse':
+      return 'INSPECT'
     case 'online-art-gallery':
       return 'DUPLICATE GUARD'
     case 'mockrithm':
