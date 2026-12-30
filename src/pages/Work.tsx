@@ -4,11 +4,18 @@ import Reveal from '../components/motion/Reveal'
 import PageHeader from '../components/ui/PageHeader'
 import ContinuityBridge from '../components/ui/ContinuityBridge'
 import { PROJECTS } from '../data/projects'
+import { STATIC_PAGE_META } from '../data/pageMeta'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useRankedProjects } from '../lib/github/ranking.ts'
 
 export default function Work() {
-  useDocumentTitle('Projects & Systems — Ahmed Hussain | Software Developer in Karachi')
+  const workMeta = STATIC_PAGE_META.work
+  useDocumentTitle(workMeta.title, {
+    description: workMeta.description,
+    canonicalUrl: workMeta.canonicalUrl,
+    ogTitle: workMeta.title,
+    ogDescription: workMeta.description,
+  })
   const { projects } = useRankedProjects({ featuredOnly: false })
 
   return (

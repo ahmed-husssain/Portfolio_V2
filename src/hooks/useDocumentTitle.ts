@@ -30,7 +30,7 @@ export function useDocumentTitle(title: string, meta?: DocumentMetaOptions) {
 
   useEffect(() => {
     const prevTitle = document.title
-    const formattedTitle = title.includes('| Ahmed Hussain') ? title : `${title} | Ahmed Hussain`
+    const formattedTitle = title.includes('Ahmed Hussain') ? title : `${title} | Ahmed Hussain`
     document.title = formattedTitle
 
     const descEl = document.querySelector<HTMLMetaElement>('meta[name="description"]')

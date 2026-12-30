@@ -6,12 +6,19 @@ import Reveal from '../components/motion/Reveal'
 import PageHeader from '../components/ui/PageHeader'
 import ContinuityBridge from '../components/ui/ContinuityBridge'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { STATIC_PAGE_META } from '../data/pageMeta'
 import { getPublishedArticles, getWritingTopics } from '../lib/writing/writingService'
 import ImageLightboxModal from '../components/ui/ImageLightboxModal'
 import { sound } from '../lib/sound/soundEngine'
 
 export default function Writing() {
-  useDocumentTitle('Field Notes & Writing — Ahmed Hussain | Software Developer')
+  const writingMeta = STATIC_PAGE_META.writing
+  useDocumentTitle(writingMeta.title, {
+    description: writingMeta.description,
+    canonicalUrl: writingMeta.canonicalUrl,
+    ogTitle: writingMeta.title,
+    ogDescription: writingMeta.description,
+  })
 
   const [selectedTag, setSelectedTag] = useState<string>('ALL')
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt?: string; caption?: string } | null>(null)

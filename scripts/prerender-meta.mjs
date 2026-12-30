@@ -1,14 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import vm from 'node:vm'
 import { fileURLToPath } from 'node:url'
 import { PROJECTS } from '../src/data/projects.ts'
+import { SITE_BASE_URL, STATIC_PAGE_META } from '../src/data/pageMeta.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 const distDir = path.join(rootDir, 'dist')
 const templatePath = path.join(distDir, 'index.html')
-
-const BASE_URL = 'https://ahmeddev.web.app'
+const writingDir = path.join(rootDir, 'src', 'content', 'writing')
 
 function escapeAttr(value) {
   return String(value)
@@ -44,11 +45,42 @@ function injectRouteMeta(html, { title, description, canonicalUrl }) {
     .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${safeDescAttr}" />`)
 }
 
+function writeRouteHtml(templateHtml, routePath, meta) {
+  const relPath = routePath.replace(/^\/+/, '')
+  const outDir = path.join(distDir, relPath)
+  fs.mkdirSync(outDir, { recursive: true })
+  fs.writeFileSync(path.join(outDir, 'index.html'), injectRouteMeta(templateHtml, meta), 'utf-8')
+}
+
+function getPublishedArticlesMeta() {
+  if (!fs.existsSync(writingDir)) return []
+  const entries = fs.readdirSync(writingDir).filter((file) => file.endsWith('.mdx'))
+  const articles = []
+
+  for (const file of entries) {
+    const content = fs.readFileSync(path.join(writingDir, file), 'utf-8')
+    const match = content.match(/export\s+const\s+metadata\s*=\s*(\{[\s\S]*?\n\})/)
+    if (!match) continue
+    const meta = vm.runInNewContext(`(${match[1]})`, Object.create(null))
+    if (meta && meta.published === true && meta.slug && meta.title && meta.description) {
+      articles.push(meta)
+    }
+  }
+
+  return articles
+}
+
 if (!fs.existsSync(templatePath)) {
   throw new Error(`Missing build template at ${templatePath}`)
 }
 
 const templateHtml = fs.readFileSync(templatePath, 'utf-8')
+let count = 0
+
+for (const page of Object.values(STATIC_PAGE_META)) {
+  writeRouteHtml(templateHtml, page.path, page)
+  count++
+}
 
 for (const project of PROJECTS) {
   const title =
@@ -61,12 +93,21 @@ for (const project of PROJECTS) {
       ? 'HookPulse is a local-first Node.js CLI and browser dashboard to capture webhooks, inspect payloads, verify signatures, and replay requests.'
       : project.shortDescription || project.description
 
-  const canonicalUrl = `${BASE_URL}/work/${project.slug}`
-  const routeHtml = injectRouteMeta(templateHtml, { title, description, canonicalUrl })
-
-  const outDir = path.join(distDir, 'work', project.slug)
-  fs.mkdirSync(outDir, { recursive: true })
-  fs.writeFileSync(path.join(outDir, 'index.html'), routeHtml, 'utf-8')
+  writeRouteHtml(templateHtml, `/work/${project.slug}`, {
+    title,
+    description,
+    canonicalUrl: `${SITE_BASE_URL}/work/${project.slug}`,
+  })
+  count++
 }
 
-console.log(`[prerender-meta] Generated static route HTML for ${PROJECTS.length} case studies.`)
+for (const article of getPublishedArticlesMeta()) {
+  writeRouteHtml(templateHtml, `/writing/${article.slug}`, {
+    title: `${article.title} — Ahmed Hussain`,
+    description: article.description,
+    canonicalUrl: `${SITE_BASE_URL}/writing/${article.slug}`,
+  })
+  count++
+}
+
+console.log(`[prerender-meta] Generated static route HTML for ${count} routes.`)

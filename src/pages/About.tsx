@@ -12,9 +12,16 @@ import ContinuityBridge from '../components/ui/ContinuityBridge'
 import CopyButton from '../components/ui/CopyButton'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { CONTACT_CONFIG } from '../data/contact'
+import { STATIC_PAGE_META } from '../data/pageMeta'
 
 export default function About() {
-  useDocumentTitle('About Ahmed — Software & Backend Developer in Karachi')
+  const aboutMeta = STATIC_PAGE_META.about
+  useDocumentTitle(aboutMeta.title, {
+    description: aboutMeta.description,
+    canonicalUrl: aboutMeta.canonicalUrl,
+    ogTitle: aboutMeta.title,
+    ogDescription: aboutMeta.description,
+  })
 
   const timelineItems = [
     {

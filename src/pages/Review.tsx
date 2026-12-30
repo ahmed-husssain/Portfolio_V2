@@ -13,10 +13,17 @@ import {
 } from '../lib/reviews/reviewService'
 import type { Review as ReviewType } from '../data/reviews'
 import { CONTACT_CONFIG } from '../data/contact'
+import { STATIC_PAGE_META } from '../data/pageMeta'
 import { sound } from '../lib/sound/soundEngine'
 
 export default function Review() {
-  useDocumentTitle('Recommendations & Feedback — Ahmed Hussain')
+  const reviewMeta = STATIC_PAGE_META.review
+  useDocumentTitle(reviewMeta.title, {
+    description: reviewMeta.description,
+    canonicalUrl: reviewMeta.canonicalUrl,
+    ogTitle: reviewMeta.title,
+    ogDescription: reviewMeta.description,
+  })
 
   const [reviewsList, setReviewsList] = useState<ReviewType[]>(() => getApprovedReviews())
 

@@ -170,11 +170,16 @@ export default function ArticleDetail() {
   const article = slug ? getArticleBySlug(slug) : undefined
   const nextArticle = slug ? getNextArticle(slug) : null
 
-  useDocumentTitle(
-    article
-      ? `${article.title} — Ahmed Hussain`
-      : 'Article Not Found — Ahmed Hussain'
-  )
+  const articleTitle = article
+    ? `${article.title} — Ahmed Hussain`
+    : 'Article Not Found — Ahmed Hussain'
+
+  useDocumentTitle(articleTitle, {
+    description: article?.description,
+    canonicalUrl: article ? `https://ahmeddev.web.app/writing/${article.slug}` : undefined,
+    ogTitle: articleTitle,
+    ogDescription: article?.description,
+  })
 
   const [MdxContent, setMdxContent] = useState<React.ComponentType<{ components?: any }> | null>(null)
   const [loading, setLoading] = useState(true)
